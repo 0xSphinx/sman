@@ -1,0 +1,25 @@
+{
+    "command": "sort",
+    "description": "Sort lines of text.",
+    "syntax": "sort [OPTION]... [FILE]...",
+    "options": [
+        {
+            "short": "-n",
+            "long": "--numeric-sort",
+            "meaning": "Treat the values as numbers instead of normal text.",
+            "example": "sort -n numbers.txt"
+        },
+        {
+            "short": "-r",
+            "long": "--reverse",
+            "meaning": "Reverse the sorting order.",
+            "example": "sort -r names.txt"
+        },
+        {
+            "short": "-u",
+            "long": "--unique",
+            "meaning": "Keep only one line when duplicate lines are found.",
+            "example": "sort -u names.txt"
+        }
+    ]
+}
