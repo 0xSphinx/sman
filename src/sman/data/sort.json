@@ -6,19 +6,32 @@
         {
             "short": "-n",
             "long": "--numeric-sort",
-            "meaning": "Treat the values as numbers instead of normal text.",
+            "meaning": "Sort values by their numeric value.",
+            "notes": [
+                "Treat the input as numbers instead of normal text.",
+                "This makes 2 come before 10.",
+                "This option changes how sort compares values. It does not remove any data."
+            ],
             "example": "sort -n numbers.txt"
         },
         {
             "short": "-r",
             "long": "--reverse",
             "meaning": "Reverse the sorting order.",
+            "notes": [
+                "Normal ascending order becomes descending order.",
+                "This option can be combined with other sorting options."
+            ],
             "example": "sort -r names.txt"
         },
         {
             "short": "-u",
             "long": "--unique",
             "meaning": "Keep only one line when duplicate lines are found.",
+            "notes": [
+                "The output contains one copy of each duplicate line.",
+                "This option sorts the input and removes duplicate output lines."
+            ],
             "example": "sort -u names.txt"
         }
     ]

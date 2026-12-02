@@ -13,3 +13,5 @@ The explanations are written in my own simple English.
 3. Understand the result.
 4. Explain it in my own words.
 5. Save it in sman.
+
+sman = 'strip the man naked'
