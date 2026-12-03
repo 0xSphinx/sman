@@ -1,0 +1,59 @@
+{
+  "command": "cut",
+  "description": [
+    "Select and print part of each line.",
+    "Think of the input as rows of text.",
+    "With -f, each field works like a column.",
+    "Use -d to tell cut what separates the columns."
+  ],
+  "syntax": "cut OPTION... [FILE]...",
+  "options": [
+    {
+      "short": "-f",
+      "long": "--fields=LIST",
+      "meaning": [
+        "Select one or more fields from each line.",
+        "Think of each field as a column.",
+        "Field numbers start at 1.",
+        "Use 1,3 to select columns 1 and 3."
+      ],
+      "example": "cut -d ':' -f 1 users.txt",
+      "result": "Prints column 1 from every line."
+    },
+    {
+      "short": "-d",
+      "long": "--delimiter=CHARACTER",
+      "meaning": [
+        "Choose the character that separates the columns.",
+        "A delimiter is the boundary between two columns.",
+        "Use -d together with -f."
+      ],
+      "example": "cut -d ':' -f 2 users.txt",
+      "result": "Splits each line at the colon and prints column 2."
+    },
+    {
+      "short": "-c",
+      "long": "--characters=LIST",
+      "meaning": [
+        "Select text by character position.",
+        "This does not select columns.",
+        "Character positions start at 1.",
+        "Use 1-3 to select the first three characters."
+      ],
+      "example": "cut -c 1-3 names.txt",
+      "result": "Prints the first three characters from every line."
+    },
+    {
+      "short": "-b",
+      "long": "--bytes=LIST",
+      "meaning": [
+        "Select data by byte position.",
+        "A byte is a small unit used by the computer to store data.",
+        "Byte positions start at 1.",
+        "For simple English text, one character is usually one byte."
+      ],
+      "example": "cut -b 1-3 names.txt",
+      "result": "Prints the first three bytes from every line."
+    }
+  ]
+}
