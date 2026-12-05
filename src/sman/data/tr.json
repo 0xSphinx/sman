@@ -1,0 +1,62 @@
+{
+    "command": "tr",
+    "description": "Translate, delete, or squeeze characters from standard input.",
+    "syntax": "Syntax: tr [OPTION]... STRING1 [STRING2]",
+    "options": [
+        {
+            "short": "",
+            "long": "translate",
+            "meaning": "Replace characters from STRING1 with matching characters from STRING2",
+            "example": "echo \"hello\" | tr 'a-z' 'A-Z' = HELLO",
+            "notes": [
+                "tr reads text from standard input and writes the changed text to standard output.",
+                "The first character in STRING1 maps to the first character in STRING2, and so on.",
+                "Translation is the default behavior, so it does not need an option."
+            ]
+        },
+        {
+            "short": "-d",
+            "long": "--delete",
+            "meaning": "Delete every character that matches STRING1.",
+            "example": "echo \"hello123\" | tr -d '0-9' = hello",
+            "notes": [
+                "This removes matching characters instead of replacing them.",
+                "STRING2 is not needed when using -d.",
+                "It works on individual characters, not whole words."
+            ]
+        },
+        {
+            "short": "-s",
+            "long": "-squeeze-repeats",
+            "meaning": "Replace repeated matching characters with one character.",
+            "example": "echo \"hello     world\" | tr -s ' ' = hello world",
+            "notes": [
+                "Only consecutive repeated characters are squeezed.",
+                "A common use is changing many spaces into one space.",
+                "Characters that are not listed are left unchanged."
+            ]
+        },
+        {
+            "short": "-c",
+            "long": "--complement",
+            "meaning": "Apply the operation to every character not included in STRING1.",
+            "example": "echo \"ID: 123-ABC\" | tr -cd '0-9\\n' = 123",
+            "notes": [
+                "This reverses the character selection.",
+                "If STRING1 contains digits, -c selects everything except digits.",
+                "It is commonly combined with -d to keep only selected characters."
+            ]
+        },
+        {
+            "short": "-t",
+            "long": "--truncate-set1",
+            "meaning": "Shorten STRING1 to the same length as STRING2 before translating.",
+            "example": "echo \"abcde\" | tr -t 'abcde' 'XY' = XYcde",
+            "notes": [
+                "This matters when STRING1 contains more characters than STRING2.",
+                "Extra characters from STRING1 are not translated.",
+                "This changes how mismatched character sets are handled."
+            ]
+        }
+    ]
+}
