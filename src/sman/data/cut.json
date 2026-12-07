@@ -65,6 +65,18 @@
                 "Use this with -f and usually with -d.",
                 "Without -s, cut prints lines with no delimiter unchanged."
             ]
+        },
+        {
+            "short": "-z",
+            "long": "--zero-terminated",
+            "meaning": "Use NUL instead of newline to separate input records.",
+            "example": "find . -type f -print0 | cut -z -d '/' -f 2-",
+            "notes": [
+                "Normal text lines end with newline. With -z, each record ends with the NUL character.",
+                "Useful for safely processing file names that contain spaces or newline characters.",
+                "Often used with commands that produce NUL-separated output, such as find -print0.",
+                "find . -type f -print0 | cut -z -d '/' -f 2-"
+            ]
         }
     ]
 }
