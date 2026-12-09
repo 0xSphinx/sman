@@ -1,0 +1,17 @@
+{
+    "command": "alias",
+    "description": "Give a short name to a command so you do not have to type the whole thing again.",
+    "syntax": "alias NAME='COMMAND'",
+    "options": [
+        {
+            "short": "-p",
+            "long": "",
+            "meaning": "Show all aliases that are currently defined.",
+            "example": "alias -p",
+            "notes": [
+                "Think of it as asking the shell to show every command nickname you currently have.",
+                "Useful when you forget which aliases you created."
+            ]
+        }
+    ]
+}
