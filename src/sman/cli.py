@@ -34,7 +34,6 @@ def load_command(command_name):
     try:
         with data_file.open("r", encoding="utf-8") as file:
             return json.load(file)
-
     except json.JSONDecodeError as error:
         print(f"Invalid JSON in {data_file.name}: {error}")
         return None
@@ -83,17 +82,16 @@ def show_option(option):
         option_title += f", {long_name}"
 
     print(option_title)
-    print(f'  Meaning: {option["meaning"]}')
+    print(f' Meaning: {option["meaning"]}')
 
     notes = option.get("notes", [])
 
     if notes:
-        print("  Notes:")
-
+        print(" Notes:")
         for note in notes:
-            print(f"    - {note}")
+            print(f" - {note}")
 
-    print(f'  Example: {option["example"]}')
+    print(f' Example: {option["example"]}')
     print()
 
 
@@ -213,6 +211,7 @@ def command_add(args):
         return
 
     notes = read_notes()
+
     example = input("Example: ").strip()
 
     if not example:
@@ -230,6 +229,7 @@ def command_add(args):
         new_option["notes"] = notes
 
     command_data["options"].append(new_option)
+
     save_command(args.command, command_data)
 
     saved_name = short_name or long_name
@@ -291,17 +291,33 @@ def command_edit(args):
         print("Current notes:")
 
         for number, note in enumerate(current_notes, start=1):
-            print(f"  {number}. {note}")
+            print(f" {number}. {note}")
 
     print()
     print("Notes action:")
-    print("  k = keep current notes")
-    print("  r = replace notes")
-    print("  c = clear notes")
+    print(" k = keep current notes")
+    print(" a = add new notes")
+    print(" r = replace notes")
+    print(" c = clear notes")
 
-    notes_action = input("Choose [k/r/c]: ").strip().lower()
+    notes_action = input(
+        "Choose [k/a/r/c]: "
+    ).strip().lower()
 
-    if notes_action == "r":
+    if notes_action == "a":
+        print()
+        print("Add new notes:")
+        new_notes = read_notes()
+
+        if new_notes:
+            option.setdefault("notes", []).extend(new_notes)
+            print(f"Added {len(new_notes)} note(s).")
+        else:
+            print("No new notes added.")
+
+    elif notes_action == "r":
+        print()
+        print("Replace current notes:")
         new_notes = read_notes()
 
         if new_notes:
@@ -311,6 +327,7 @@ def command_edit(args):
 
     elif notes_action == "c":
         option.pop("notes", None)
+        print("Notes cleared.")
 
     elif notes_action not in ("", "k"):
         print("Invalid choice. Notes were kept.")
@@ -318,7 +335,9 @@ def command_edit(args):
     save_command(args.command, command_data)
 
     print()
-    print(f"Updated {option.get('short') or option.get('long')}.")
+    print(
+        f"Updated {option.get('short') or option.get('long')}."
+    )
 
 
 def command_remove(args):
@@ -366,20 +385,25 @@ def command_list(_args):
         command_data = load_command(data_file.stem)
 
         if command_data is None:
-            print(f"  {data_file.stem}: invalid data")
+            print(f" {data_file.stem}: invalid data")
             continue
 
         option_count = len(command_data.get("options", []))
         word = "option" if option_count == 1 else "options"
 
-        print(f"  {command_data['command']}: {option_count} {word}")
+        print(
+            f" {command_data['command']}: "
+            f"{option_count} {word}"
+        )
 
 
 def validate_option(option, option_number):
     errors = []
 
     if not isinstance(option, dict):
-        return [f"option {option_number} is not an object"]
+        return [
+            f"option {option_number} is not an object"
+        ]
 
     missing_fields = REQUIRED_OPTION_FIELDS - option.keys()
 
@@ -388,7 +412,10 @@ def validate_option(option, option_number):
             f"option {option_number} is missing '{field}'"
         )
 
-    if "notes" in option and not isinstance(option["notes"], list):
+    if "notes" in option and not isinstance(
+        option["notes"],
+        list,
+    ):
         errors.append(
             f"option {option_number}: 'notes' must be a list"
         )
@@ -402,7 +429,9 @@ def validate_command_data(command_data):
     if not isinstance(command_data, dict):
         return ["top-level data must be an object"]
 
-    missing_fields = REQUIRED_COMMAND_FIELDS - command_data.keys()
+    missing_fields = (
+        REQUIRED_COMMAND_FIELDS - command_data.keys()
+    )
 
     for field in sorted(missing_fields):
         errors.append(f"missing field '{field}'")
@@ -420,20 +449,25 @@ def validate_command_data(command_data):
         command_data["options"],
         start=1,
     ):
-        errors.extend(validate_option(option, number))
+        errors.extend(
+            validate_option(option, number)
+        )
 
         if not isinstance(option, dict):
             continue
 
         for field in ("short", "long"):
-            name = normalize_option(option.get(field, ""))
+            name = normalize_option(
+                option.get(field, "")
+            )
 
             if not name:
                 continue
 
             if name in seen_names:
                 errors.append(
-                    f"option {number}: duplicate name '{name}'"
+                    f"option {number}: "
+                    f"duplicate name '{name}'"
                 )
             else:
                 seen_names.add(name)
@@ -454,31 +488,38 @@ def command_validate(_args):
 
     for data_file in data_files:
         try:
-            with data_file.open("r", encoding="utf-8") as file:
+            with data_file.open(
+                "r",
+                encoding="utf-8",
+            ) as file:
                 command_data = json.load(file)
 
         except json.JSONDecodeError as error:
-            print(f"ERROR  {data_file.name}")
-            print(f"       Invalid JSON: {error}")
+            print(f"ERROR {data_file.name}")
+            print(f" Invalid JSON: {error}")
             total_errors += 1
             continue
 
         errors = validate_command_data(command_data)
 
         if errors:
-            print(f"ERROR  {data_file.name}")
+            print(f"ERROR {data_file.name}")
 
             for error in errors:
-                print(f"       {error}")
+                print(f" {error}")
 
             total_errors += len(errors)
+
         else:
-            print(f"OK     {data_file.name}")
+            print(f"OK {data_file.name}")
 
     print()
 
     if total_errors:
-        print(f"Validation failed with {total_errors} error(s).")
+        print(
+            f"Validation failed with "
+            f"{total_errors} error(s)."
+        )
     else:
         print("All data files are valid.")
 
@@ -504,61 +545,90 @@ def build_parser():
         "show",
         help="Show a command or option.",
     )
+
     show_parser.add_argument("command")
+
     show_parser.add_argument(
         "option",
         nargs="?",
         help="Option name without leading dashes, such as n.",
     )
-    show_parser.set_defaults(function=command_show)
+
+    show_parser.set_defaults(
+        function=command_show
+    )
 
     new_parser = subparsers.add_parser(
         "new",
         help="Create a new command.",
     )
+
     new_parser.add_argument("command")
-    new_parser.set_defaults(function=command_new)
+
+    new_parser.set_defaults(
+        function=command_new
+    )
 
     add_parser = subparsers.add_parser(
         "add",
         help="Add an option to a command.",
     )
+
     add_parser.add_argument("command")
-    add_parser.set_defaults(function=command_add)
+
+    add_parser.set_defaults(
+        function=command_add
+    )
 
     edit_parser = subparsers.add_parser(
         "edit",
         help="Edit an existing option.",
     )
+
     edit_parser.add_argument("command")
+
     edit_parser.add_argument(
         "option",
         help="Option name without leading dashes, such as n.",
     )
-    edit_parser.set_defaults(function=command_edit)
+
+    edit_parser.set_defaults(
+        function=command_edit
+    )
 
     remove_parser = subparsers.add_parser(
         "remove",
         help="Remove an option.",
     )
+
     remove_parser.add_argument("command")
+
     remove_parser.add_argument(
         "option",
         help="Option name without leading dashes, such as n.",
     )
-    remove_parser.set_defaults(function=command_remove)
+
+    remove_parser.set_defaults(
+        function=command_remove
+    )
 
     list_parser = subparsers.add_parser(
         "list",
         help="List saved commands.",
     )
-    list_parser.set_defaults(function=command_list)
+
+    list_parser.set_defaults(
+        function=command_list
+    )
 
     validate_parser = subparsers.add_parser(
         "validate",
         help="Validate all JSON data files.",
     )
-    validate_parser.set_defaults(function=command_validate)
+
+    validate_parser.set_defaults(
+        function=command_validate
+    )
 
     return parser
 
@@ -584,4 +654,5 @@ def main():
 
     parser = build_parser()
     args = parser.parse_args(arguments)
+
     args.function(args)
