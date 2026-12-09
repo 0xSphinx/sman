@@ -1,0 +1,18 @@
+{
+    "command": "unalias",
+    "description": "You gave a command a nickname with alias, but now you do not want it anymore? unalias removes that nickname.",
+    "syntax": "unalias [-a] NAME...",
+    "options": [
+        {
+            "short": "-a",
+            "long": "",
+            "meaning": "Remove all aliases.",
+            "example": "unalias -a",
+            "notes": [
+                "Got too many command nicknames and want to clear them all? Use -a.",
+                "Think of it like wiping your whole alias list clean.",
+                "Without -a, just give unalias the nickname you want to remove."
+            ]
+        }
+    ]
+}
