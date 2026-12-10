@@ -216,6 +216,43 @@ def prompt_keep(label, current_value):
     return input(f"{label} [{current_value}]: ").strip() or current_value
 
 
+def edit_text_lines(label, value, *, as_list=False):
+    lines = list(value) if isinstance(value, list) else value.split("\n") if value else []
+    print(f"\nCurrent {label}:")
+    for number, line in enumerate(lines, 1):
+        print(f" {number}. {line}")
+    action = input(f"{label} [Enter=keep, a=append, i=insert, r=edit lines]: ").strip().lower()
+    if action == "r":
+        updated = [prompt_keep(f"{label} {n}", line) for n, line in enumerate(lines, 1)]
+    elif action in ("a", "i"):
+        position = len(lines)
+        if action == "i":
+            while True:
+                answer = input(f"Insert after line [0-{len(lines)}; Enter=cancel]: ").strip()
+                if not answer:
+                    return value
+                if answer.isascii() and answer.isdecimal() and len(answer) <= len(str(len(lines))):
+                    position = int(answer)
+                    if position <= len(lines):
+                        break
+                print("Enter a line number in the displayed range.")
+        print("Enter text line by line. Blank lines are kept. Type :done to finish.")
+        extra = []
+        while True:
+            line = input("Line: ")
+            if line.strip() == ":done":
+                break
+            extra.append(line)
+        updated = lines[:position] + extra + lines[position:]
+    else:
+        if action:
+            print("Unknown choice. Kept current text.")
+        return value
+    if updated == lines or not any(line.strip() for line in updated):
+        return value
+    return updated if as_list else "\n".join(updated)
+
+
 def command_edit(args):
     command_data = load_command(args.command)
     if command_data is None:
@@ -237,8 +274,8 @@ def command_edit(args):
             return
         option["short"] = short_name
         option["long"] = long_name
-    option["meaning"] = prompt_keep("Meaning", option.get("meaning", ""))
-    option["example"] = prompt_keep("Example", option.get("example", ""))
+    option["meaning"] = edit_text_lines("Meaning", option.get("meaning", ""), as_list=True)
+    option["example"] = edit_text_lines("Example", option.get("example", ""))
     current_notes = option.get("notes", [])
     if current_notes:
         print("\nCurrent notes:")
@@ -430,6 +467,11 @@ def main():
     known_actions = {"show", "new", "add", "edit", "remove", "list", "validate", "-h", "--help", "--version"}
     if arguments and arguments[0] not in known_actions:
         arguments.insert(0, "show")
+    # Treat a short flag after the command name as a lookup selector.
+    if len(arguments) == 3 and arguments[0] == "show":
+        selector = arguments[2]
+        if len(selector) == 2 and selector[0] == "-" and selector[1].isalpha():
+            arguments.insert(2, "--")
     parser = build_parser()
     args = parser.parse_args(arguments)
     try:
