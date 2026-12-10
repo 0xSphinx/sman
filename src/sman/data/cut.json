@@ -1,11 +1,6 @@
 {
     "command": "cut",
-    "description": [
-        "Select and print part of each line.",
-        "Think of the input as rows of text.",
-        "With -f, each field works like a column.",
-        "Use -d to tell cut what separates the columns."
-    ],
+    "description": "Select and print part of each line.\nThink of the input as rows of text.\nWith -f, each field works like a column.\nUse -d to tell cut what separates the columns.",
     "syntax": "cut OPTION... [FILE]...",
     "options": [
         {

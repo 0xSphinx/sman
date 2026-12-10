@@ -1,0 +1,6 @@
+{
+    "command": "who",
+    "description": "Show who is logged in to the computer right now.",
+    "syntax": "who [OPTION]",
+    "options": []
+}
