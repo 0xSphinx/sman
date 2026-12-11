@@ -1,0 +1,107 @@
+{
+    "command": "w",
+    "description": "See who is logged in and what commands they are running.",
+    "syntax": "w [OPTION]... [USER]",
+    "options": [
+        {
+            "short": "",
+            "long": "",
+            "meaning": [
+                "The top line shows the current time, uptime, login count, and load averages.",
+                " ",
+                "Read USER for the login name, TTY for the terminal, FROM for the source if shown, LOGIN@ for login time, IDLE for idle time, and WHAT for the current process.",
+                " ",
+                "JCPU is CPU time used by processes attached to the terminal, including background jobs still running, not jobs that already ended. PCPU is CPU time used by the process in WHAT. Neither is a CPU percentage.",
+                " ",
+                "Think of it like this:",
+                "who reads the guestbook. w also looks at what is running at each desk."
+            ],
+            "example": "w\n \nIf Alex’s row shows IDLE 2:00 and WHAT vim notes.txt, read it as about two minutes idle and Vim listed as the current process. That does not prove Alex is typing.\n \nIn short: w = who is logged in, plus what is running?\nUser filter: w \\\"$USER\\\" shows only the named user’s information, if present. USER is an argument, not a flag."
+        },
+        {
+            "short": "-h",
+            "long": "--no-header",
+            "meaning": [
+                "Skip the system summary and column headings.",
+                "Think of it like this:",
+                "Skip the restaurant sign and go straight to the tables.",
+                " ",
+                "Example:",
+                "Compare w with w -h. The session rows remain, but the top summary and labels are gone.",
+                "In short: w -h = session rows only, not help."
+            ],
+            "example": "w -h"
+        },
+        {
+            "short": "-s",
+            "long": "--short",
+            "meaning": [
+                "Hide login time, JCPU, and PCPU for a shorter report",
+                " ",
+                "Think of it like this : ",
+                "Order the small combo: keep the useful bites, skip the extras.",
+                "Example :",
+                "Compare w with w -s. WHAT and IDLE stay; LOGIN@, JCPU, and PCPU go.",
+                " ",
+                "In short: w -s = fewer columns."
+            ],
+            "example": "w -s"
+        },
+        {
+            "short": "-f",
+            "long": "--from",
+            "meaning": "Flip whether the FROM column is shown",
+            "example": "w -f",
+            "notes": [
+                "Think of it like this",
+                "It is a light switch, not an ON button.",
+                "Example:",
+                "Run w and w -f. If FROM was visible, it disappears; if it was hidden, it appears.",
+                ",",
+                "In short: w -f = toggle FROM."
+            ]
+        },
+        {
+            "short": "-i",
+            "long": "--ip--addr",
+            "meaning": "Show the IP address in FROM instead of the hostname",
+            "example": "w -i",
+            "notes": [
+                "w → FROM usually shows the hostname | w -i → FROM tries to show the IP address",
+                "example : kali.local → 192.168.1.50",
+                "remember : i = IP"
+            ]
+        },
+        {
+            "short": "-u",
+            "long": "--no-current",
+            "meaning": "Ignore the username when determining the current process and CPU times",
+            "example": "w -u",
+            "notes": [
+                "w → considers the username | w -u → ignores the username when determining the current process",
+                "userfull_when : The difference is easier to see after switching users with su",
+                "remember : u = ignore username for the current process"
+            ]
+        },
+        {
+            "short": "-o",
+            "long": "--old-style",
+            "meaning": "Display IDLE time using the old style",
+            "example": "w -o",
+            "notes": [
+                "w → shows an IDLE value under one minute | w -o → leaves IDLE blank when it is under one minute",
+                "remember : o = old style"
+            ]
+        },
+        {
+            "short": "-V",
+            "long": "--version",
+            "meaning": "Show the version of the w command",
+            "example": "w -V",
+            "notes": [
+                "w → shows logged-in users | w -V → shows the version and exits",
+                "remembe : V = Version"
+            ]
+        }
+    ]
+}
