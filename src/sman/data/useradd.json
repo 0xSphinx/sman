@@ -22,6 +22,66 @@
                 "Running useradd without options creates a user using the system defaults.",
                 "It usually needs root permission, so you normally run it with sudo."
             ]
+        },
+        {
+            "short": "-d",
+            "long": "--home-dir",
+            "meaning": "Choose the user's home directory",
+            "example": "useradd -d",
+            "notes": [
+                "useradd -m bob → /home/bob | useradd -m -d /data/bob bob → /data/bob",
+                "remember : d = directory"
+            ]
+        },
+        {
+            "short": "-s",
+            "long": "--shell",
+            "meaning": "Choose the user's login shell",
+            "example": "useradd -s",
+            "notes": [
+                "useradd bob → uses the default | useradd -s /bin/bash bob → uses Bash",
+                "remember : s = shell"
+            ]
+        },
+        {
+            "short": "-u",
+            "long": "--uid",
+            "meaning": "Choose the user's UID",
+            "example": "sman -u",
+            "notes": [
+                "useradd bob → system chooses the UID | useradd -u 1500 bob → UID is 1500",
+                "remember : u = UID"
+            ]
+        },
+        {
+            "short": "-g",
+            "long": "--gid",
+            "meaning": "Choose the user's primary group",
+            "example": "useradd -g",
+            "notes": [
+                "useradd bob → uses the normal default | useradd -g developers bob → primary group is developers",
+                "remember : g = primary group"
+            ]
+        },
+        {
+            "short": "-G",
+            "long": "--groups",
+            "meaning": "Add the user to supplementary groups",
+            "example": "useradd -G",
+            "notes": [
+                "useradd bob → no groups specified | useradd -G sudo,docker bob → bob also belongs to sudo and docker",
+                "remember : G = additional Groups"
+            ]
+        },
+        {
+            "short": "-c",
+            "long": "--comment",
+            "meaning": "Add a description or full name to the account",
+            "example": "useradd -c",
+            "notes": [
+                "useradd bob → no comment specified | useradd -c \\\"Bob Smith\\\" bob → comment is Bob Smith",
+                "remember : c = comment"
+            ]
         }
     ]
 }
