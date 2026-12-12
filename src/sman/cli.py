@@ -100,34 +100,108 @@ def show_option(option):
     print()
 
 
+
+def show_full_example(command_data):
+    full_example = command_data.get("full_example")
+
+    if not full_example:
+        print("No full example saved.")
+        print()
+        return
+
+    print("Full example")
+
+    command = full_example.get("command", "")
+    if command:
+        print(f" {command}")
+
+    breakdown = full_example.get("breakdown", [])
+
+    if breakdown:
+        print()
+        print(" Breakdown")
+
+        for line in breakdown:
+            print(f" - {line}")
+
+    print()
+
+
+def show_verify(command_data):
+    verify = command_data.get("verify")
+
+    if not verify:
+        print("No verification command saved.")
+        print()
+        return
+
+    print("Verify")
+
+    command = verify.get("command", "")
+    meaning = (
+        verify.get("meaning")
+        or verify.get("simple")
+        or ""
+    )
+
+    if command:
+        print(f" {command}")
+
+    if meaning:
+        print()
+        print(" Meaning")
+        print(f" {meaning}")
+
+    print()
+
+
+def show_optional_sections(command_data):
+    if command_data.get("full_example"):
+        show_full_example(command_data)
+
+    if command_data.get("verify"):
+        show_verify(command_data)
+
+
 def show_command(command_data, option_name=None):
-    if option_name is not None:
+    if option_name in ("@example", "@full-example", "@full_example"):
+        print()
+        show_full_example(command_data)
+        return
+
+    if option_name == "@verify":
+        print()
+        show_verify(command_data)
+        return
+
+    if option_name:
         option = find_option(command_data, option_name)
+
         if option is None:
             print(f"Option not found: {option_name}")
             return
+
         print()
         show_option(option)
         return
+
     print()
-    print(f'Command: {command_data["command"]}')
+    print(command_data["command"])
     print(command_data["description"])
     print()
     print(f'Syntax: {command_data["syntax"]}')
     print()
-    if not command_data["options"]:
+
+    options = command_data.get("options", [])
+
+    if not options:
         print("No options saved.")
         print()
-        return
-    options = command_data["options"]
-
-    for option in options:
-        if is_default(option):
+    else:
+        for option in options:
             show_option(option)
 
-    for option in options:
-        if not is_default(option):
-            show_option(option)
+    show_optional_sections(command_data)
 
 
 def command_show(args):
@@ -276,58 +350,214 @@ def edit_text_lines(label, value, *, as_list=False):
 
 def command_edit(args):
     command_data = load_command(args.command)
+
     if command_data is None:
         print(f"No notes found for command: {args.command}")
         return
+
+    # Special section: Full example
+    if args.option in ("@example", "@full-example", "@full_example"):
+        current = command_data.get("full_example", {})
+
+        print(f"Editing Full example from {args.command}")
+        print("Press Enter to keep the current value.")
+        print()
+
+        command = prompt_keep(
+            "Command",
+            current.get("command", ""),
+        )
+
+        if not command:
+            print("Command cannot be empty.")
+            return
+
+        current_breakdown = current.get("breakdown", [])
+
+        if current_breakdown:
+            print()
+            print("Current breakdown:")
+            for number, line in enumerate(current_breakdown, start=1):
+                print(f" {number}. {line}")
+
+        print()
+        print("Breakdown action:")
+        print(" k = keep current breakdown")
+        print(" a = add lines")
+        print(" r = replace all lines")
+        print(" c = clear breakdown")
+
+        action = input("Choose [k/a/r/c]: ").strip().lower()
+
+        breakdown = list(current_breakdown)
+
+        if action == "a":
+            print("Enter breakdown lines one at a time.")
+            print("Press Enter on an empty line to finish.")
+
+            while True:
+                line = input("Line: ").strip()
+                if not line:
+                    break
+                breakdown.append(line)
+
+        elif action == "r":
+            breakdown = []
+            print("Enter new breakdown lines one at a time.")
+            print("Press Enter on an empty line to finish.")
+
+            while True:
+                line = input("Line: ").strip()
+                if not line:
+                    break
+                breakdown.append(line)
+
+        elif action == "c":
+            breakdown = []
+
+        elif action not in ("", "k"):
+            print("Invalid choice. Breakdown was kept.")
+
+        command_data["full_example"] = {
+            "command": command,
+            "breakdown": breakdown,
+        }
+
+        save_command(args.command, command_data)
+
+        print()
+        print("Updated Full example.")
+        return
+
+    # Special section: Verify
+    if args.option == "@verify":
+        current = command_data.get("verify", {})
+
+        print(f"Editing Verify from {args.command}")
+        print("Press Enter to keep the current value.")
+        print()
+
+        command = prompt_keep(
+            "Command",
+            current.get("command", ""),
+        )
+
+        meaning = prompt_keep(
+            "Meaning",
+            current.get("meaning", "")
+            or current.get("simple", ""),
+        )
+
+        if not command:
+            print("Command cannot be empty.")
+            return
+
+        if not meaning:
+            print("Meaning cannot be empty.")
+            return
+
+        command_data["verify"] = {
+            "command": command,
+            "meaning": meaning,
+        }
+
+        save_command(args.command, command_data)
+
+        print()
+        print("Updated Verify.")
+        return
+
+    # Normal option
     option = find_option(command_data, args.option)
+
     if option is None:
         print(f"Option not found: {args.option}")
         return
+
     print(f"Editing {option_title(option)} from {args.command}")
     print("Press Enter to keep the current value.")
     print()
+
     if not is_default(option):
-        short_name = prompt_keep("Short option", option.get("short", ""))
-        long_name = prompt_keep("Long option", option.get("long", ""))
-        error = check_names(command_data, short_name, long_name, current=option)
+        short_name = prompt_keep(
+            "Short option",
+            option.get("short", ""),
+        )
+        long_name = prompt_keep(
+            "Long option",
+            option.get("long", ""),
+        )
+
+        error = check_names(
+            command_data,
+            short_name,
+            long_name,
+            current=option,
+        )
+
         if error:
             print(error)
             return
+
         option["short"] = short_name
         option["long"] = long_name
-    option["meaning"] = edit_text_lines("Meaning", option.get("meaning", ""), as_list=True)
-    option["example"] = edit_text_lines("Example", option.get("example", ""))
+
+    option["meaning"] = edit_text_lines(
+        "Meaning",
+        option.get("meaning", ""),
+        as_list=True,
+    )
+
+    option["example"] = edit_text_lines(
+        "Example",
+        option.get("example", ""),
+    )
+
     current_notes = option.get("notes", [])
+
     if current_notes:
         print("\nCurrent notes:")
         for number, note in enumerate(current_notes, start=1):
             print(f" {number}. {note}")
+
     print("\nNotes action:")
     print(" k = keep current notes")
     print(" a = add new notes")
     print(" r = edit notes line by line (Enter to keep)")
     print(" c = clear notes")
+
     action = input("Choose [k/a/r/c]: ").strip().lower()
+
     if action == "a":
         new_notes = read_notes()
+
         if new_notes:
             option.setdefault("notes", []).extend(new_notes)
             print(f"Added {len(new_notes)} note(s).")
         else:
             print("No new notes added.")
+
     elif action == "r":
         if not current_notes:
             print("No notes to edit. Use 'a' to add notes.")
         else:
             for number, note in enumerate(current_notes, start=1):
-                current_notes[number - 1] = prompt_keep(f"Note {number}", note)
+                current_notes[number - 1] = prompt_keep(
+                    f"Note {number}",
+                    note,
+                )
+
     elif action == "c":
         option.pop("notes", None)
         print("Notes cleared.")
+
     elif action not in ("", "k"):
         print("Invalid choice. Notes were kept.")
+
     save_command(args.command, command_data)
-    print(f"\nUpdated {option_title(option)}.")
+
+    print()
+    print(f"Updated {option_title(option)}.")
 
 
 def command_remove(args):

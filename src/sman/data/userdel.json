@@ -1,0 +1,38 @@
+{
+    "command": "userdel",
+    "description": "Delete a user account",
+    "syntax": "sudo userdel [OPTION] USERNAME",
+    "options": [
+        {
+            "short": "-r",
+            "long": "--remove",
+            "meaning": "Delete the user and their home directory",
+            "example": "sudo userdel -r bob",
+            "notes": [
+                "userdel bob → deletes the user account | userdel -r bob → deletes the user account and /home/bob",
+                "remember : r = remove home"
+            ]
+        },
+        {
+            "short": "-f",
+            "long": "--force",
+            "meaning": "Force the user deletion and skip safety checks",
+            "example": "sudo userdel -f bob",
+            "notes": [
+                "userdel bob → normal deletion | userdel -f bob → force deletion",
+                "Warning : Use carefully because --force may leave the system in an inconsistent state",
+                "remember : f = force"
+            ]
+        }
+    ],
+    "verify": {
+        "command": "getent passwd bob",
+        "meaning": "No output → bob no longer exists in the user account database"
+    },
+    "full_example": {
+        "command": "sudo userdel -r bob",
+        "breakdown": [
+            "meaning : Delete user bob + delete /home/bob"
+        ]
+    }
+}

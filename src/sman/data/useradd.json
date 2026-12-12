@@ -83,5 +83,19 @@
                 "remember : c = comment"
             ]
         }
-    ]
+    ],
+    "verify": {
+        "command": "getent passwd bob",
+        "meaning": "Check whether the user bob exists."
+    },
+    "full_example": {
+        "command": "sudo useradd -m -s /bin/bash bob",
+        "breakdown": [
+            "sudo -> run with root privileges",
+            "useradd -> create a new user",
+            "-m -> create the home directory",
+            "-s /bin/bash -> use Bash as the login shell",
+            "bob -> the new username"
+        ]
+    }
 }
