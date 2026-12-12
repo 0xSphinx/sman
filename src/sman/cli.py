@@ -69,20 +69,34 @@ def find_option(command_data, option_name):
 
 
 def show_option(option):
+    from shutil import get_terminal_size
+    from textwrap import fill
+
+    width = max(12, min(80, get_terminal_size(fallback=(80, 24)).columns))
+
+    def print_body(text, first="    ", rest="    "):
+        for index, line in enumerate(text.splitlines() or [""]):
+            print(fill(
+                line.strip(), width=width,
+                initial_indent=first if index == 0 else rest,
+                subsequent_indent=rest,
+                break_long_words=False, break_on_hyphens=False,
+            ) if line.strip() else "")
+
     print(option_title(option))
+    print("\n  Meaning")
     meaning = option["meaning"]
-    if isinstance(meaning, list):
-        print(" Meaning:")
-        for line in meaning:
-            print(f"   {line}" if line else "")
-    else:
-        print(f" Meaning: {meaning}")
-    notes = option.get("notes", [])
-    if notes:
-        print(" Notes:")
-        for note in notes:
-            print(f" - {note}")
-    print(f' Example: {option["example"]}')
+    for piece in meaning if isinstance(meaning, list) else [meaning]:
+        print_body(piece)
+
+    if option.get("notes"):
+        print("\n  Notes")
+        for note in option["notes"]:
+            print_body(note, first="    - ", rest="      ")
+
+    print("\n  Try it")
+    for line in option["example"].splitlines():
+        print_body(line)
     print()
 
 
@@ -96,7 +110,7 @@ def show_command(command_data, option_name=None):
         show_option(option)
         return
     print()
-    print(command_data["command"].upper())
+    print(f'Command: {command_data["command"]}')
     print(command_data["description"])
     print()
     print(f'Syntax: {command_data["syntax"]}')
@@ -105,8 +119,15 @@ def show_command(command_data, option_name=None):
         print("No options saved.")
         print()
         return
-    for option in command_data["options"]:
-        show_option(option)
+    options = command_data["options"]
+
+    for option in options:
+        if is_default(option):
+            show_option(option)
+
+    for option in options:
+        if not is_default(option):
+            show_option(option)
 
 
 def command_show(args):

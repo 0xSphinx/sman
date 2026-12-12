@@ -1,0 +1,27 @@
+{
+    "command": "useradd",
+    "description": "Create a new user account",
+    "syntax": "useradd [options] username",
+    "options": [
+        {
+            "short": "-m",
+            "long": "--create-home",
+            "meaning": "Create a home directory for the new user.",
+            "example": "useradd -m",
+            "notes": [
+                "useradd bob → creates the user | useradd -m bob → creates the user and /home/bob",
+                "remember : m = make home"
+            ]
+        },
+        {
+            "short": "",
+            "long": "",
+            "meaning": "Creat a new user account.",
+            "example": "sudo useradd alex",
+            "notes": [
+                "Running useradd without options creates a user using the system defaults.",
+                "It usually needs root permission, so you normally run it with sudo."
+            ]
+        }
+    ]
+}

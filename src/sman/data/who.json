@@ -1,6 +1,218 @@
 {
     "command": "who",
     "description": "Show who is logged in to the computer right now.",
-    "syntax": "who [OPTION]",
-    "options": []
+    "syntax": "who [OPTION]... [FILE | ARG1 ARG2]",
+    "options": [
+        {
+            "short": "",
+            "long": "",
+            "meaning": [
+                "Run who to see the login sessions recorded by the system."
+            ],
+            "notes": [
+                "The usual columns are the username, terminal, login time, and login source.",
+                "Think of who as the computer's guestbook.",
+                "A recorded session does not always mean someone is actively typing right now."
+            ],
+            "example": "who"
+        },
+        {
+            "short": "-a",
+            "long": "--all",
+            "meaning": [
+                "Show nearly all kinds of login and system records.",
+                "Think of it as opening every useful page in the guestbook."
+            ],
+            "notes": [
+                "This combines several who options.",
+                "The output may include boot, login, process, runlevel, clock, message, and idle records."
+            ],
+            "example": "who -a"
+        },
+        {
+            "short": "-b",
+            "long": "--boot",
+            "meaning": [
+                "Show when the system last started.",
+                "Ask when the shop opened, not when a customer arrived."
+            ],
+            "notes": [
+                "The displayed time belongs to the system boot.",
+                "It is not a user's login time."
+            ],
+            "example": "who -b"
+        },
+        {
+            "short": "-d",
+            "long": "--dead",
+            "meaning": [
+                "Show records for processes that have ended.",
+                "Think of it as checking desks that were used but are now empty."
+            ],
+            "notes": [
+                "These are system login records, not a list of deleted files.",
+                "Some systems may show no matching records."
+            ],
+            "example": "who -d"
+        },
+        {
+            "short": "-H",
+            "long": "--heading",
+            "meaning": [
+                "Add column names above the output.",
+                "It puts labels on the jars before you inspect them."
+            ],
+            "notes": [
+                "Useful when you are still learning what each column means.",
+                "Remember: who -H adds headings, while w -h hides its header."
+            ],
+            "example": "who -H"
+        },
+        {
+            "short": "-l",
+            "long": "--login",
+            "meaning": [
+                "Show system login processes waiting for someone to sign in."
+            ],
+            "notes": [
+                "This is about login entry points.",
+                "It does not simply list every user account stored on the computer."
+            ],
+            "example": "who -l"
+        },
+        {
+            "short": "",
+            "long": "--lookup",
+            "meaning": [
+                "Try to turn recorded host addresses into canonical hostnames using DNS."
+            ],
+            "notes": [
+                "Think of replacing a phone number with the contact name.",
+                "DNS lookup can make the command take longer."
+            ],
+            "example": "who --lookup"
+        },
+        {
+            "short": "-m",
+            "long": "",
+            "meaning": [
+                "Show information associated with the current terminal.",
+                "Instead of reading the whole guestbook, find the page for this seat."
+            ],
+            "notes": [
+                "This is similar to running who am i.",
+                "The result depends on the current terminal and its login record."
+            ],
+            "example": "who -m"
+        },
+        {
+            "short": "-p",
+            "long": "--process",
+            "meaning": [
+                "Show active processes started by the system's init process."
+            ],
+            "notes": [
+                "This is not a replacement for ps.",
+                "It only displays process information represented in the login records."
+            ],
+            "example": "who -p"
+        },
+        {
+            "short": "-q",
+            "long": "--count",
+            "meaning": [
+                "Show login names and the total number of logged-in users."
+            ],
+            "notes": [
+                "Use this when you want a quick head count.",
+                "It hides the normal detailed columns."
+            ],
+            "example": "who -q"
+        },
+        {
+            "short": "-r",
+            "long": "--runlevel",
+            "meaning": [
+                "Show the system's current runlevel record."
+            ],
+            "notes": [
+                "A runlevel describes a traditional system operating state.",
+                "On modern systems, the result may be less useful or unavailable."
+            ],
+            "example": "who -r"
+        },
+        {
+            "short": "-s",
+            "long": "--short",
+            "meaning": [
+                "Use the normal short output."
+            ],
+            "notes": [
+                "It shows the basic login information.",
+                "This is already the default behavior on GNU who."
+            ],
+            "example": "who -s"
+        },
+        {
+            "short": "-t",
+            "long": "--time",
+            "meaning": [
+                "Show the last recorded system clock change."
+            ],
+            "notes": [
+                "This is about the system clock changing.",
+                "It is not the current time and not a user's login time."
+            ],
+            "example": "who -t"
+        },
+        {
+            "short": "-T",
+            "long": "--mesg",
+            "meaning": [
+                "Add each user's terminal message status."
+            ],
+            "notes": [
+                "+ means messages are allowed.",
+                "- means messages are not allowed.",
+                "? means the terminal device could not be checked.",
+                "-w, --message, and --writable are aliases for this behavior."
+            ],
+            "example": "who -T"
+        },
+        {
+            "short": "-u",
+            "long": "--users",
+            "meaning": [
+                "Show logged-in users and how long each terminal has been idle."
+            ],
+            "notes": [
+                "A dot means activity occurred within the last minute.",
+                "old means the session has been idle for more than 24 hours.",
+                "Idle time describes terminal activity, not what the person is thinking or doing."
+            ],
+            "example": "who -u"
+        },
+        {
+            "short": "",
+            "long": "--help",
+            "meaning": [
+                "Show the built-in help for who."
+            ],
+            "notes": [
+                "Use this to check the options supported by the installed version."
+            ],
+            "example": "who --help"
+        },
+        {
+            "short": "",
+            "long": "--version",
+            "meaning": [
+                "Show the installed version of who."
+            ],
+            "notes": [
+                "Useful when comparing behavior between systems."
+            ],
+            "example": "who --version"
+        }
+    ]
 }
