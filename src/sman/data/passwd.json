@@ -1,0 +1,112 @@
+{
+    "command": "passwd",
+    "description": "Change your own password or manage another user's password with root privileges",
+    "syntax": "passwd [OPTION] [USERNAME]",
+    "options": [
+        {
+            "short": "-S",
+            "long": "--status",
+            "meaning": "Show the user's password status",
+            "example": "sudo passwd -S bob",
+            "notes": [
+                "passwd bob → change password | passwd -S bob → show password status",
+                "remember : S = status"
+            ]
+        },
+        {
+            "short": "-l",
+            "long": "--lock",
+            "meaning": "passwd bob → change password | passwd -l bob → lock password",
+            "example": "sudo passwd -l bob",
+            "notes": [
+                "remember : l = lock"
+            ]
+        },
+        {
+            "short": "-u",
+            "long": "--unlock",
+            "meaning": "Unlock the user's password",
+            "example": "sudo passwd -u bob",
+            "notes": [
+                "passwd -l bob → lock password | passwd -u bob → unlock password",
+                "remember : u = unlock"
+            ]
+        },
+        {
+            "short": "-d",
+            "long": "--delete",
+            "meaning": "Remove the user's password and leave it empty",
+            "example": "sudo passwd -d bob",
+            "notes": [
+                "passwd bob → set password | passwd -d bob → remove password",
+                "May allow passwordless access. Use carefully.",
+                "remember : d = delete password"
+            ]
+        },
+        {
+            "short": "-e",
+            "long": "--expire",
+            "meaning": "Expire the password immediately",
+            "example": "sudo passwd -e bob",
+            "notes": [
+                "passwd bob → change password | passwd -e bob → require a password change at next login",
+                "remember : e = expire"
+            ]
+        },
+        {
+            "short": "-n",
+            "long": "--mindays",
+            "meaning": "Set the minimum number of days between password changes",
+            "example": "sudo passwd -n 7 bob",
+            "notes": [
+                "Bob must wait at least 7 days between password changes",
+                "remember : n = minium days"
+            ]
+        },
+        {
+            "short": "-x",
+            "long": "--maxdays",
+            "meaning": "Set the maximum number of days a password remains valid",
+            "example": "sudo passwd -d 90 bob",
+            "notes": [
+                "Bob's password expires after 90 days",
+                "remember : x = maximum days"
+            ]
+        },
+        {
+            "short": "-w",
+            "long": "--warndays",
+            "meaning": "Set how many days before expiration the user receives a warning",
+            "example": "sudo passwd -w 7 bob",
+            "notes": [
+                "Warn bob 7 days before password expiration",
+                "remember : w = warning"
+            ]
+        },
+        {
+            "short": "-i",
+            "long": "--inactive",
+            "meaning": "Disable the account after the password has been expired for a specified number of days",
+            "example": "sudo passwd -i 7 bob",
+            "notes": [
+                "Disable bob's account 7 days after password expiration",
+                "remember : i = inactive"
+            ]
+        }
+    ],
+    "full_example": {
+        "command": "sudo passwd -x 90 -w 7 -i 14 bob",
+        "breakdown": [
+            "Bob's password expires after 90 days + warn 7 days before expiration + disable the account 14 days after expiration"
+        ]
+    },
+    "verify": {
+        "command": "sudo passwd -S bob",
+        "meaning": "Check the user's password status and expiration settings",
+        "status": {
+            "P : Password is usable.": "Password is usable",
+            "L": "Password is locked.",
+            "NP": "No password is set."
+        }
+    }
+}

@@ -152,6 +152,14 @@ def show_verify(command_data):
         print(" Meaning")
         print(f" {meaning}")
 
+    status = verify.get("status", {})
+
+    if status:
+        print()
+        print(" Status")
+        for key, meaning in status.items():
+            print(f" {key} = {meaning}")
+
     print()
 
 
@@ -456,10 +464,44 @@ def command_edit(args):
             print("Meaning cannot be empty.")
             return
 
+        status = dict(current.get("status", {}))
+
+        print()
+        print("Status action:")
+        print(" k = keep")
+        print(" a = add or update")
+        print(" c = clear")
+
+        action = input("Choose [k/a/c]: ").strip().lower()
+
+        if action == "a":
+            print("Enter status codes and meanings.")
+            print("Empty code = finish.")
+
+            while True:
+                key = input("Status code: ").strip()
+
+                if not key:
+                    break
+
+                value = input(f"Meaning [{status.get(key, '')}]: ").strip()
+
+                if value:
+                    status[key] = value
+
+        elif action == "c":
+            status = {}
+
+        elif action not in ("", "k"):
+            print("Invalid choice. Status kept.")
+
         command_data["verify"] = {
             "command": command,
             "meaning": meaning,
         }
+
+        if status:
+            command_data["verify"]["status"] = status
 
         save_command(args.command, command_data)
 
