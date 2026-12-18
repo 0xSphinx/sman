@@ -2,5 +2,135 @@
     "command": "usermod",
     "description": "Modify an existing user account",
     "syntax": "sudo usermod [OPTION] USERNAME",
-    "options": []
+    "options": [
+        {
+            "short": "-a",
+            "long": "--append",
+            "meaning": "Add new supplementary groups without removing existing ones",
+            "example": "sudo usermod -aG docker bob",
+            "notes": [
+                "usermod -G docker bob → replaces supplementary groups | usermod -aG docker bob → adds docker and keeps existing groups",
+                "Use -a together with -G",
+                "remember : a = append"
+            ]
+        },
+        {
+            "short": "-G",
+            "long": "--groups",
+            "meaning": "Set the user's supplementary groups",
+            "example": "sudo usermod -aG docker bob",
+            "notes": [
+                "usermod -G docker bob → replaces existing supplementary groups | usermod -aG docker bob → adds docker without removing existing groups",
+                "remember : G = supplementary Groups"
+            ]
+        },
+        {
+            "short": "-g",
+            "long": "--gid",
+            "meaning": "Change the user's primary group",
+            "example": "sudo usermod -g developers bob",
+            "notes": [
+                "remember : g = primary group"
+            ]
+        },
+        {
+            "short": "-s",
+            "long": "--shell",
+            "meaning": "Change the user's login shell",
+            "example": "sudo usermod -s /usr/sbin/nologin bob",
+            "notes": [
+                "usermod -s /bin/bash bob → use Bash | usermod -s /usr/sbin/nologin bob → prevent normal shell login",
+                "remember : s = shell"
+            ]
+        },
+        {
+            "short": "-d",
+            "long": "--home",
+            "meaning": "Change the user's home directory path",
+            "example": "sudo usermod -d /data/bob bob",
+            "notes": [
+                "usermod -d /data/bob bob → change home path | usermod -d /data/bob -m bob → change home path and move existing files",
+                "remember : d = directory"
+            ]
+        },
+        {
+            "short": "-m",
+            "long": "--move-home",
+            "meaning": "Move the user's home directory contents to a new location",
+            "example": "sudo usermod -d /data/bob -m bob",
+            "notes": [
+                "remember : m = move home",
+                "Use -m together with -d"
+            ]
+        },
+        {
+            "short": "-l",
+            "long": "--login",
+            "meaning": "Change the username",
+            "example": "sudo usermod -l alice bob",
+            "notes": [
+                "usermod -l alice bob → rename bob to alice, but does not automatically rename the home directory",
+                "remember : l = login name"
+            ]
+        },
+        {
+            "short": "-u",
+            "long": "--uid",
+            "meaning": [
+                "Change the user's UID"
+            ],
+            "example": "sudo usermod -u 1500 bob"
+        },
+        {
+            "short": "-c",
+            "long": "--comment",
+            "meaning": "Change the user's decription or full name",
+            "example": "sudo usermod -c \\\"Bob Smith\\\" bob\"",
+            "notes": [
+                "remember : c = comment"
+            ]
+        },
+        {
+            "short": "-L",
+            "long": "--lock",
+            "meaning": "Lock the user's password",
+            "example": "sudo usermod -L bob",
+            "notes": [
+                "remember : L = Lock password",
+                "Does not completely disable the account"
+            ]
+        },
+        {
+            "short": "-U",
+            "long": "--unlock",
+            "meaning": "Unlock the user's password",
+            "example": "sudo usermod -U bob",
+            "notes": [
+                "remember : U = Unlock password"
+            ]
+        },
+        {
+            "short": "-e",
+            "long": "--expiredate",
+            "meaning": "Set the date when the user account expires",
+            "example": "sudo usermod -e 2027-12-31 bob",
+            "notes": [
+                "remember : e = expiration date"
+            ]
+        }
+    ],
+    "permission": {
+        "required": "Root privileges",
+        "simple": "Use sudo when modifying user accounts"
+    },
+    "verify": {
+        "command": "id bob",
+        "meaning": "Check bob's UID, primary group, and supplementary groups"
+    },
+    "full_example": {
+        "command": "sudo usermod -aG docker,sudo bob",
+        "breakdown": [
+            "Add bob to docker and sudo groups without removing existing supplementary groups"
+        ]
+    }
 }
