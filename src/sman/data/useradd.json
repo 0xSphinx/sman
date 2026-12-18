@@ -82,6 +82,16 @@
                 "useradd bob → no comment specified | useradd -c \\\"Bob Smith\\\" bob → comment is Bob Smith",
                 "remember : c = comment"
             ]
+        },
+        {
+            "short": "-r",
+            "long": "--system",
+            "meaning": "Create a system user instead of a regular user",
+            "example": "sudo useradd -r nginx",
+            "notes": [
+                "seradd bob → creates a regular user | useradd -r nginx → creates a system user",
+                "r = system account"
+            ]
         }
     ],
     "verify": {
