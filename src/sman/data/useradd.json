@@ -107,5 +107,9 @@
             "-s /bin/bash -> use Bash as the login shell",
             "bob -> the new username"
         ]
+    },
+    "permission": {
+        "required": "Root privileges",
+        "simple": "Use sudo when running as a normal user."
     }
 }

@@ -1,0 +1,6 @@
+{
+    "command": "usermod",
+    "description": "Modify an existing user account",
+    "syntax": "sudo usermod [OPTION] USERNAME",
+    "options": []
+}

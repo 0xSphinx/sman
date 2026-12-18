@@ -171,6 +171,29 @@ def show_optional_sections(command_data):
         show_verify(command_data)
 
 
+
+def show_permission(command_data):
+    permission = command_data.get("permission")
+
+    if not permission:
+        print("No permission information saved.")
+        print()
+        return
+
+    print("Permission")
+
+    required = permission.get("required", "")
+    simple = permission.get("simple", "")
+
+    if required:
+        print(f"  Required: {required}")
+
+    if simple:
+        print(f"  {simple}")
+
+    print()
+
+
 def show_command(command_data, option_name=None):
     if option_name in ("@example", "@full-example", "@full_example"):
         print()
@@ -180,6 +203,11 @@ def show_command(command_data, option_name=None):
     if option_name == "@verify":
         print()
         show_verify(command_data)
+        return
+
+    if option_name == "@permission":
+        print()
+        show_permission(command_data)
         return
 
     if option_name:
@@ -199,6 +227,9 @@ def show_command(command_data, option_name=None):
     print()
     print(f'Syntax: {command_data["syntax"]}')
     print()
+    if command_data.get("permission"):
+        show_permission(command_data)
+
 
     options = command_data.get("options", [])
 
@@ -324,8 +355,33 @@ def edit_text_lines(label, value, *, as_list=False):
     print(f"\nCurrent {label}:")
     for number, line in enumerate(lines, 1):
         print(f" {number}. {line}")
-    action = input(f"{label} [Enter=keep, a=append, i=insert, r=edit lines]: ").strip().lower()
-    if action == "r":
+    action = input(f"{label} [Enter=keep, a=append, i=insert, r=edit lines, d=delete line]: ").strip().lower()
+    if action == "d":
+        if len(lines) <= 1:
+            print("Cannot delete the last line.")
+            return value
+
+        answer = input(f"Delete line [1-{len(lines)}; Enter=cancel]: ").strip()
+
+        if not answer.isascii() or not answer.isdecimal():
+            print("Canceled.")
+            return value
+
+        number = int(answer)
+
+        if not 1 <= number <= len(lines):
+            print("Invalid line number.")
+            return value
+
+        updated = lines[:number - 1] + lines[number:]
+
+        if not any(line.strip() for line in updated):
+            print("Cannot leave Meaning empty.")
+            return value
+
+        print(f"Deleted line {number}: {lines[number - 1]}")
+        return updated if as_list else "\n".join(updated)
+    elif action == "r":
         updated = [prompt_keep(f"{label} {n}", line) for n, line in enumerate(lines, 1)]
     elif action in ("a", "i"):
         position = len(lines)
@@ -361,6 +417,38 @@ def command_edit(args):
 
     if command_data is None:
         print(f"No notes found for command: {args.command}")
+        return
+
+    if args.option == "@permission":
+        current = command_data.get("permission", {})
+
+        print(f"Editing Permission from {args.command}")
+        print("Press Enter to keep the current value.")
+        print()
+
+        required = prompt_keep(
+            "Required",
+            current.get("required", ""),
+        )
+
+        simple = prompt_keep(
+            "Simple",
+            current.get("simple", ""),
+        )
+
+        if not required or not simple:
+            print("Required and Simple cannot be empty.")
+            return
+
+        command_data["permission"] = {
+            "required": required,
+            "simple": simple,
+        }
+
+        save_command(args.command, command_data)
+
+        print()
+        print("Updated Permission.")
         return
 
     # Special section: Full example
