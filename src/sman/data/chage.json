@@ -1,0 +1,90 @@
+{
+    "command": "chage",
+    "description": "View and manage password expiration rules for user accounts",
+    "syntax": "sudo chage [OPTION] USERNAME",
+    "options": [
+        {
+            "short": "-l",
+            "long": "--list",
+            "meaning": "Show the user's password expiration information",
+            "example": "sudo chage -l bob",
+            "notes": [
+                "remember : l = list"
+            ]
+        },
+        {
+            "short": "-d",
+            "long": "--lastday",
+            "meaning": "Set the day when the password was last changed",
+            "example": "sudo chage -d 0 bob",
+            "notes": [
+                "Force bob to change his password at the next login",
+                "remember : d = last change date"
+            ]
+        },
+        {
+            "short": "-m",
+            "long": "--mindays",
+            "meaning": "Set the minimum number of days between password changes",
+            "example": "sudo chage -m 7 bob",
+            "notes": [
+                "Bob must wait at least 7 days between password changes",
+                "remember : m = minium days"
+            ]
+        },
+        {
+            "short": "-M",
+            "long": "--maxdays",
+            "meaning": "Set the maximum number of days a password remains valid",
+            "example": "sudo chage -M 90 bob",
+            "notes": [
+                "Bob must change his password after 90 days",
+                "remember : M = maximum days"
+            ]
+        },
+        {
+            "short": "-W",
+            "long": "--warndays",
+            "meaning": "Set how many days before password expiration the user receives a warning",
+            "example": "sudo chage -W 7 bob",
+            "notes": [
+                "Warn bob 7 days before his password expires",
+                "remember : W = Warning"
+            ]
+        },
+        {
+            "short": "-I",
+            "long": "--inactive",
+            "meaning": "Set how many days after password expiration the account becomes inactive",
+            "example": "sudo chage -I 14 bob",
+            "notes": [
+                "Make bob's account inactive 14 days after password expiration",
+                "remember : I = inactive"
+            ]
+        },
+        {
+            "short": "-E",
+            "long": "--expiredate",
+            "meaning": "Set the date when the user account expires",
+            "example": "sudo chage -E 2027-12-31 bob",
+            "notes": [
+                "Bob's account expires on December 31, 2027",
+                "remember : E = account Expiration"
+            ]
+        }
+    ],
+    "permission": {
+        "required": "root privileges for changing password expiration settings",
+        "simple": "Use sudo to modify settings | Regular users can view their own password aging information with -l"
+    },
+    "full_example": {
+        "command": "sudo chage -M 90 -W 7 -I 14 bob",
+        "breakdown": [
+            "Bob's password is valid for 90 days + warn 7 days before expiration + make the account inactive 14 days after password expiration"
+        ]
+    },
+    "verify": {
+        "command": "sudo chage -l bob",
+        "meaning": "Check bob's password expiration date, warning period, and account expiration settings"
+    }
+}
