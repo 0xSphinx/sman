@@ -1,0 +1,99 @@
+{
+    "command": "htop",
+    "description": "Monitor running processes, CPU usage, and memory usage in real time",
+    "syntax": "htop [OPTION]",
+    "options": [
+        {
+            "short": "-u",
+            "long": "--user",
+            "meaning": "Show only processes belonging to a specific user",
+            "example": "htop -u sphinx",
+            "notes": [
+                "htop → show processes from all users | htop -u sphinx → show only sphinx's processes",
+                "remember : u = user"
+            ]
+        },
+        {
+            "short": "-p",
+            "long": "--pid",
+            "meaning": "Show only processes with the specified PID",
+            "example": "htop -p 1234",
+            "notes": [
+                "htop → show all processes | htop -p 1234 → show only process 1234",
+                "remember : p = process ID"
+            ]
+        },
+        {
+            "short": "-d",
+            "long": "--delay",
+            "meaning": "Change how often htop refreshes its information",
+            "example": "htop -d 20",
+            "notes": [
+                "htop → use default refresh interval | htop -d 20 → refresh every 2 seconds",
+                "remember : d = delay"
+            ]
+        },
+        {
+            "short": "-s",
+            "long": "--sort-key",
+            "meaning": "Sort processes by a specific column",
+            "example": "remember : s = sort",
+            "notes": [
+                "htop → use current sorting | htop -s PERCENT_CPU → sort by CPU usage"
+            ]
+        },
+        {
+            "short": "-t",
+            "long": "--tree",
+            "meaning": "Show processes in a parent-child tree",
+            "example": "htop -t",
+            "notes": [
+                "htop → normal process list | htop -t → process tree",
+                "remember : t = tree"
+            ]
+        },
+        {
+            "short": "-C",
+            "long": "--no-colour",
+            "meaning": "Display htop without colours",
+            "example": "htop -C",
+            "notes": [
+                "htop → colored interface | htop -C → monochrome interface",
+                "remember : C = colour"
+            ]
+        },
+        {
+            "short": "-F",
+            "long": "--filter",
+            "meaning": "Show only processes matching a command name",
+            "example": "htop -F firefox",
+            "notes": [
+                "htop → show all processes | htop -F firefox → show processes matching firefox",
+                "remember : F = Filter"
+            ]
+        },
+        {
+            "short": "-V",
+            "long": "--version",
+            "meaning": "Show the installed htop version",
+            "example": "htop -V",
+            "notes": [
+                "remember : V = Version"
+            ]
+        }
+    ],
+    "full_example": {
+        "command": "htop -u sphinx -s PERCENT_CPU -d 20",
+        "breakdown": [
+            "Show only sphinx's processes + sort by CPU usage + refresh every 2 seconds"
+        ]
+    },
+    "verify": {
+        "command": "htop -u sphinx",
+        "meaning": "Check that htop opens and displays only processes belonging to sphinx"
+    },
+    "permission": {
+        "required": "No root privileges required for normal monitoring",
+        "simple": "Use htop normally | Use sudo htop when administrative privileges are needed"
+    }
+}
